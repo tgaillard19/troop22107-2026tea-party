@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Girl Scouts Troop 22107 – Terrific Tea Party</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: #fff5f8;
+    font-family: 'Lato', sans-serif;
+    color: #4a2040;
+    min-height: 100vh;
+    padding: 30px 20px;
+  }
+
+  .page {
+    max-width: 780px;
+    margin: 0 auto;
+    background: #fff;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 8px 40px rgba(180,80,120,0.18);
+    border: 3px solid #d4a843;
+  }
+
+  /* Header */
+  .header {
+    background: linear-gradient(135deg, #c2185b 0%, #e91e8c 40%, #f06292 70%, #d4a843 100%);
+    padding: 38px 32px 28px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -30px; left: -30px;
+    width: 140px; height: 140px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.08);
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; right: -20px;
+    width: 170px; height: 170px;
+    border-radius: 50%;
+    background: rgba(212,168,67,0.18);
+  }
+
+  .troop-label {
+    font-family: 'Lato', sans-serif;
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.85);
+    margin-bottom: 10px;
+  }
+  .title {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    font-weight: 700;
+    color: #fff;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.18);
+    line-height: 1.15;
+    margin-bottom: 6px;
+  }
+  .subtitle {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 20px;
+    color: #fde8f2;
+    margin-bottom: 18px;
+  }
+  .date-badge {
+    display: inline-block;
+    background: rgba(212,168,67,0.92);
+    color: #fff;
+    font-weight: 700;
+    font-size: 16px;
+    letter-spacing: 1px;
+    padding: 8px 28px;
+    border-radius: 50px;
+    margin-top: 4px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+  }
+  .tea-emoji {
+    font-size: 32px;
+    display: block;
+    margin-bottom: 8px;
+    filter: sepia(1) saturate(4) hue-rotate(5deg) brightness(1.1);
+  }
+
+  /* Divider */
+  .gold-divider {
+    height: 6px;
+    background: linear-gradient(90deg, #d4a843, #f5d27a, #d4a843);
+  }
+
+  /* Body */
+  .body {
+    padding: 32px 36px;
+  }
+
+  .intro-box {
+    background: linear-gradient(135deg, #fdf0f7, #fff9ec);
+    border-left: 5px solid #e91e8c;
+    border-radius: 10px;
+    padding: 18px 22px;
+    margin-bottom: 28px;
+    font-size: 15.5px;
+    line-height: 1.75;
+    color: #5a1a3a;
+  }
+  .intro-box strong {
+    color: #c2185b;
+  }
+
+  /* Section headings */
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: #c2185b;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-title .icon { font-size: 22px; }
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 2px;
+    background: linear-gradient(90deg, #e91e8c44, transparent);
+    border-radius: 2px;
+  }
+
+  /* Menu grid */
+  .menu-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 28px;
+  }
+  .menu-card {
+    background: #fff;
+    border: 1.5px solid #f4c2d8;
+    border-radius: 12px;
+    padding: 16px 14px;
+    transition: box-shadow 0.2s;
+  }
+  .menu-card:hover { box-shadow: 0 4px 16px rgba(233,30,140,0.10); }
+  .menu-card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 14.5px;
+    font-weight: 700;
+    color: #d4a843;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .menu-card ul {
+    list-style: none;
+    padding: 0;
+  }
+  .menu-card li {
+    font-size: 13.5px;
+    color: #5a2050;
+    padding: 3px 0;
+    padding-left: 14px;
+    position: relative;
+    line-height: 1.5;
+  }
+  .menu-card li::before {
+    content: '✦';
+    font-size: 8px;
+    color: #e91e8c;
+    position: absolute;
+    left: 0;
+    top: 5px;
+  }
+  .menu-card .ingredient-note {
+    font-size: 11.5px;
+    color: #a06080;
+    margin-top: 6px;
+    font-style: italic;
+    border-top: 1px dashed #f4c2d8;
+    padding-top: 6px;
+  }
+
+  /* Call to action boxes */
+  .cta-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+  .cta-box {
+    border-radius: 12px;
+    padding: 18px 20px;
+    text-align: center;
+  }
+  .cta-box.pink {
+    background: linear-gradient(135deg, #fce4ec, #f8bbd0);
+    border: 2px solid #e91e8c;
+  }
+  .cta-box.gold {
+    background: linear-gradient(135deg, #fff8e1, #fff0b3);
+    border: 2px solid #d4a843;
+  }
+  .cta-box-icon { font-size: 28px; margin-bottom: 8px; }
+  .cta-box-title {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 16px;
+    color: #c2185b;
+    margin-bottom: 6px;
+  }
+  .cta-box.gold .cta-box-title { color: #a07020; }
+  .cta-box-text { font-size: 13.5px; line-height: 1.6; color: #5a2050; }
+
+  /* Allergy note */
+  .allergy-note {
+    background: #fff3e0;
+    border: 2px dashed #d4a843;
+    border-radius: 12px;
+    padding: 16px 20px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 28px;
+    font-size: 14px;
+    color: #5a3010;
+    line-height: 1.65;
+  }
+  .allergy-note .alert-icon { font-size: 26px; flex-shrink: 0; }
+
+  /* Footer */
+  .footer {
+    background: linear-gradient(135deg, #c2185b, #d4a843);
+    padding: 20px 32px;
+    text-align: center;
+    color: #fff;
+    font-size: 13.5px;
+    font-weight: 300;
+    letter-spacing: 0.5px;
+  }
+  .footer strong { font-weight: 700; }
+  .footer .hearts { font-size: 18px; letter-spacing: 4px; display: block; margin-bottom: 6px; }
+
+  /* Decorative flourishes */
+  .flourish {
+    text-align: center;
+    color: #d4a843;
+    font-size: 22px;
+    letter-spacing: 6px;
+    margin: 6px 0 20px;
+  }
+
+  @media (max-width: 600px) {
+    .menu-grid { grid-template-columns: 1fr; }
+    .cta-grid { grid-template-columns: 1fr; }
+    .title { font-size: 30px; }
+    .body { padding: 22px 18px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="troop-label">Girl Scouts Troop 22107</div>
+    <span class="tea-emoji">🫖</span>
+    <div class="title">Terrific Tea Party</div>
+    <div class="subtitle">Learning, Laughing & Making Memories Together</div>
+    <div class="date-badge">🌸 This Friday &nbsp;·&nbsp; 6:30 PM 🌸</div>
+  </div>
+  <div class="gold-divider"></div>
+
+  <!-- BODY -->
+  <div class="body">
+
+    <div class="flourish">✦ ✦ ✦</div>
+
+    <!-- Intro -->
+    <div class="intro-box">
+      We're hosting an <strong>ambitious and exciting meeting</strong> this Friday where our girls will have the chance to <strong>make their own snacks</strong>, practice <strong>social etiquette</strong>, and continue exploring the theme of <strong>healthy friendships</strong> — all while creating delicious treats for our very own <strong>Terrific Tea Party!</strong> 🍓 This special meeting will also give our Scouts the opportunity to <strong>earn snack-related and social skill badges</strong> — making it a fun and rewarding experience for everyone! 🏅
+    </div>
+
+    <!-- Menu -->
+    <div class="section-title"><span class="icon">🥪</span> Possible Menu</div>
+    <div class="menu-grid">
+
+      <div class="menu-card">
+        <div class="menu-card-title">🥪 Sandwiches</div>
+        <ul>
+          <li>Cucumber Sandwiches with Cream Cheese</li>
+          <li>Sunflower Seed Butter &amp; Jelly</li>
+          <li>Turkey &amp; Cheese</li>
+        </ul>
+      </div>
+
+      <div class="menu-card">
+        <div class="menu-card-title">🍫 Chocolate Covered Treats</div>
+        <ul>
+          <li>Bananas</li>
+          <li>Strawberries</li>
+          <li>Graham Crackers</li>
+          <li>Pretzel Sticks</li>
+          <li>Marshmallows</li>
+        </ul>
+      </div>
+
+      <div class="menu-card">
+        <div class="menu-card-title">🍵 Featured Teas</div>
+        <ul>
+          <li>Honey Lemon Tea</li>
+          <li>Peppermint Tea</li>
+          <li>Cranberry Tea</li>
+        </ul>
+        <div class="ingredient-note">☕ All teas are caffeine-free!</div>
+      </div>
+
+    </div>
+
+    <!-- Parfaits row -->
+    <div class="section-title"><span class="icon">🍓</span> Also On The Menu</div>
+    <div class="menu-card" style="margin-bottom: 28px;">
+      <div class="menu-card-title">🥣 Granola Fruit Parfaits</div>
+      <ul style="display:flex; flex-wrap:wrap; gap: 4px 30px;">
+        <li>With Strawberries</li>
+        <li>With Blueberries</li>
+      </ul>
+    </div>
+
+    <!-- Allergy Note -->
+    <div class="allergy-note">
+      <span class="alert-icon">⚠️</span>
+      <div>
+        <strong>Allergy Alert!</strong> If your daughter has any food allergies or dietary restrictions, please <strong>send Terra a private message</strong> so we can make sure she is safe and included in all the fun!
+      </div>
+    </div>
+
+    <!-- CTAs -->
+    <div class="section-title"><span class="icon">🌟</span> We Need Your Help!</div>
+    <div class="cta-grid">
+      <div class="cta-box pink">
+        <div class="cta-box-icon">🛒</div>
+        <div class="cta-box-title">Sign Up to Bring Food!</div>
+        <div class="cta-box-text">We can't do this without our amazing troop families! Please click the link below to volunteer to bring your item(s) and help make this party a success.<br><br><a href="https://www.signupgenius.com/go/60B0549AEAB29A0FA7-62432282-agirlscouts" target="_blank" style="display:inline-block; background: linear-gradient(135deg,#c2185b,#e91e8c); color:#fff; font-weight:700; padding:8px 18px; border-radius:50px; text-decoration:none; font-size:13px; margin-top:4px; box-shadow:0 2px 8px rgba(0,0,0,0.15);">🌸 Sign Up on SignUpGenius 🌸</a></div>
+      </div>
+      <div class="cta-box gold">
+        <div class="cta-box-icon">💌</div>
+        <div class="cta-box-title">Questions or Allergies?</div>
+        <div class="cta-box-text">Please <strong>send Terra a private message</strong> with any allergy information, questions, or concerns. We want every Scout to have a wonderful and safe experience!</div>
+      </div>
+    </div>
+
+    <!-- Attire Box -->
+    <div class="allergy-note" style="background: linear-gradient(135deg, #fdf0f7, #fff9ec); border-color: #e91e8c; color: #5a1a3a; margin-bottom: 10px;">
+      <span class="alert-icon">👗</span>
+      <div>
+        <strong>Tea Party Attire!</strong> Would it be convenient for your daughter to come dressed in a <strong>princess costume</strong> or <strong>tea party attire</strong> for our Terrific Tea Party? Please <strong>send Terra a private message</strong> to let us know — we'd love to make this extra special and magical for our girls! 👑🌸
+      </div>
+    </div>
+
+  </div><!-- end body -->
+
+  <!-- FOOTER -->
+  <div class="gold-divider"></div>
+  <div class="footer">
+    <span class="hearts">♥ ♥ ♥</span>
+    <strong>Girl Scouts Troop 22107</strong> &nbsp;·&nbsp; Terrific Tea Party &nbsp;·&nbsp; This Friday at 6:30 PM<br>
+    <em>Making friends, making memories, making something delicious!</em>
+  </div>
+
+</div>
+</body>
+</html>
